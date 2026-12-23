@@ -2,6 +2,7 @@ const slides = [...document.querySelectorAll('.slide')];
 const pageButtons = [...document.querySelectorAll('.page-nav button')];
 const prevButton = document.querySelector('.page-turn--prev');
 const nextButton = document.querySelector('.page-turn--next');
+const prototypeHotspot = document.getElementById('prototype-hotspot');
 const hashIndex = slides.findIndex((slide) => `#${slide.id}` === location.hash);
 let current = hashIndex >= 0 ? hashIndex : 0;
 let locked = false;
@@ -30,6 +31,7 @@ const showPage = (nextIndex) => {
   });
 
   current = bounded;
+  prototypeHotspot.classList.toggle('is-visible', current === 0);
   prevButton.disabled = current === 0;
   nextButton.disabled = current === slides.length - 1;
   history.replaceState(null, '', `#p${current + 1}`);
@@ -45,6 +47,7 @@ const turn = (direction) => {
 
 prevButton.addEventListener('click', () => turn(-1));
 nextButton.addEventListener('click', () => turn(1));
+document.querySelector('.prototype-link')?.addEventListener('click', () => showPage(slides.length - 1));
 pageButtons.forEach((button) => {
   button.addEventListener('click', () => showPage(Number(button.dataset.page)));
 });

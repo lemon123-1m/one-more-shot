@@ -46,6 +46,38 @@ body {
 
 .slide.is-before { transform: translateX(-4%); }
 
+.prototype-hotspot {
+  position: fixed;
+  z-index: 20;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, calc(100svh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  visibility: hidden;
+  pointer-events: none;
+}
+.prototype-hotspot.is-visible {
+  visibility: visible;
+  pointer-events: auto;
+}
+.prototype-link {
+  position: absolute;
+  left: 5.5%;
+  top: 4%;
+  width: 10%;
+  height: 6.5%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.prototype-link:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
 .slide img {
   display: block;
   width: 100%;
