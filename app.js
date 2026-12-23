@@ -5,7 +5,7 @@ const nextButton = document.querySelector('.page-turn--next');
 const prototypeHotspot = document.getElementById('prototype-hotspot');
 const hashIndex = slides.findIndex((slide) => `#${slide.id}` === location.hash);
 let current = hashIndex >= 0 ? hashIndex : 0;
-let locked = false;
+
 
 const showPage = (nextIndex) => {
   const bounded = Math.min(slides.length - 1, Math.max(0, nextIndex));
@@ -56,12 +56,7 @@ const showPage = (nextIndex) => {
   document.title = `ONE MORE SHOT - 第 ${current + 1} 页`;
 };
 
-const turn = (direction) => {
-  if (locked) return;
-  showPage(current + direction);
-  locked = true;
-  window.setTimeout(() => { locked = false; }, 520);
-};
+const turn = (direction) => showPage(current + direction);
 
 prevButton.addEventListener('click', () => turn(-1));
 nextButton.addEventListener('click', () => turn(1));
@@ -71,6 +66,7 @@ pageButtons.forEach((button) => {
 });
 
 document.addEventListener('keydown', (event) => {
+  if (event.key === ' ' && event.target.closest('button')) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) {
     event.preventDefault();
     turn(1);

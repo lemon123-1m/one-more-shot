@@ -48,7 +48,7 @@ body {
 
 .prototype-hotspot {
   position: fixed;
-  z-index: 20;
+  z-index: 3;
   top: 50%;
   left: 50%;
   width: min(100vw, calc(100svh * 16 / 9));
@@ -59,8 +59,8 @@ body {
 }
 .prototype-hotspot.is-visible {
   visibility: visible;
-  pointer-events: auto;
 }
+.prototype-hotspot.is-visible .prototype-link { pointer-events: auto; }
 .prototype-link {
   position: absolute;
   left: 5.5%;
@@ -95,7 +95,8 @@ body {
   z-index: 5;
   top: 0;
   bottom: 0;
-  width: 22vw;
+  width: 0;
+  pointer-events: none;
 }
 .hover-zone--prev { left: 0; }
 .hover-zone--next { right: 0; }
@@ -110,12 +111,13 @@ body {
   padding: 0;
   border: 1px solid rgba(0, 0, 0, .08);
   border-radius: 50%;
-  opacity: 0;
-  transform: translateY(-50%) scale(.86);
-  background: rgba(255, 255, 255, .8);
+  pointer-events: auto;
+  touch-action: manipulation;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, .92);
   color: rgba(17, 17, 17, .68);
   box-shadow: 0 8px 30px rgba(30, 55, 80, .12);
-  font: 400 25px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0;
   cursor: pointer;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -124,10 +126,19 @@ body {
 .hover-zone--prev .page-turn { left: 24px; }
 .hover-zone--next .page-turn { right: 24px; }
 
-.hover-zone:hover .page-turn,
+.page-turn::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  transform: translateX(-1px) rotate(-45deg);
+}
+.page-turn--prev::before { transform: translateX(1px) rotate(135deg); }
+.page-turn:hover,
 .page-turn:focus-visible {
   opacity: 1;
-  transform: translateY(-50%) scale(1);
+  transform: translateY(-50%) scale(1.06);
 }
 .page-turn:focus-visible {
   outline: 2px solid #111;
@@ -141,9 +152,9 @@ body {
   bottom: max(18px, env(safe-area-inset-bottom));
   left: 50%;
   display: flex;
-  gap: 7px;
+  gap: 0;
   align-items: center;
-  padding: 9px 10px;
+  padding: 5px 7px;
   transform: translateX(-50%);
   border: 1px solid rgba(0, 0, 0, .06);
   border-radius: 999px;
@@ -156,14 +167,15 @@ body {
 .page-nav button {
   display: grid;
   place-items: center;
-  width: 25px;
-  height: 25px;
+  width: 32px;
+  height: 33px;
+  touch-action: manipulation;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: transparent;
   color: rgba(0, 0, 0, .5);
-  font: 600 11px/1 inherit;
+  font: 500 13px/1 -apple-system, sans-serif;
   cursor: pointer;
   transition: color .18s ease, background-color .18s ease, transform .18s ease;
 }
@@ -172,9 +184,9 @@ body {
 .page-nav button:focus-visible,
 .page-nav button[aria-current="page"] {
   color: #fff;
-  background: #111;
+  background: radial-gradient(circle,#111 12px,transparent 13px);
   outline: none;
-  transform: scale(1.08);
+
 }
 
 .sr-only {
@@ -190,14 +202,17 @@ body {
 }
 
 @media (max-width: 700px) {
+  .hover-zone--prev .page-turn { left: 6px; }
+  .hover-zone--next .page-turn { right: 6px; }
+  .page-turn { width: 36px; height: 36px; }
   .page-nav {
     bottom: max(10px, env(safe-area-inset-bottom));
-    gap: 3px;
-    padding: 7px 8px;
+    gap: 0;
+    padding: 3px 5px;
   }
   .page-nav button {
-    width: 23px;
-    height: 23px;
+    width: min(29px, calc((100vw - 18px) / 12));
+    height: 34px;
     font-size: 10px;
   }
 }
@@ -210,10 +225,10 @@ body {
 .phoneStage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.7778svh);aspect-ratio:16/9;pointer-events:none;container-type:inline-size}
 .phone{position:absolute;left:73%;top:50%;transform:translate(-50%,-50%);width:23.4%;aspect-ratio:393/852;box-sizing:content-box;border:.48cqw solid #17191c;border-radius:3.2cqw;overflow:hidden;box-shadow:0 0 0 .11cqw #9da5ae,0 1.25cqw 3.7cqw #273a542b;pointer-events:auto;background:white}
 .phone iframe{display:block;width:100%;height:100%;border:0}
-body:has(#p12.is-active) .hover-zone--next{pointer-events:none}
+
 @media(max-aspect-ratio:1/1){
  #p12>img{align-self:start;height:auto}
  .phoneStage{top:calc(28vw + 50svh - 26px);width:100vw}
  .phone{left:50%;width:min(88vw,calc((100svh - 56vw - 74px)*.461));border:4px solid #17191c;border-radius:28px}
- body:has(#p12.is-active) .hover-zone--prev{width:10vw}
+ body:has(#p12.is-active) .hover-zone--prev .page-turn{top:28vw}
 }
