@@ -232,3 +232,21 @@ body {
  .phone{left:50%;width:min(88vw,calc((100svh - 56vw - 74px)*.461));border:4px solid #17191c;border-radius:28px}
  body:has(#p12.is-active) .hover-zone--prev .page-turn{top:28vw}
 }
+
+/* Keep the header aligned with the contained 16:9 artwork. */
+.slide11-header {
+  position: absolute;
+  width: min(100vw, 177.777778svh);
+  aspect-ratio: 16 / 9;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+}
+.slide11-header::after {
+  content: "";
+  position: absolute;
+  inset: 2% 24% 88% 39%;
+  background: linear-gradient(163deg, #f0f8fd, #f8fbfe 46%, #fff);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(transparent, #000 29%, #000 72%, transparent);
+  mask-composite: intersect;
+}
