@@ -77,7 +77,7 @@ header{z-index:2;pointer-events:none}
 #conversation small{top:140px;width:100%;text-align:center;color:#909aa9;font-size:12px;line-height:17px}
 .sentMedia{top:169px;right:16px;max-width:377px;display:flex;gap:4px;overflow:auto;scrollbar-width:none;mask-image:linear-gradient(to right,transparent,#000 34%)}
 .sentMedia.short{mask-image:none}
-.sentMedia i{flex:none;width:72px;height:76px;background-size:cover;background-position:center;border-radius:12px}
+.sentMedia i{flex:none;width:72px;height:76px;background-size:93px 93px;background-position:left center;border-radius:12px}
 .sentMedia i:after{content:'';display:block;margin:29px 0 0 31px;border:9px solid transparent;border-left:14px solid #fffc}
 .sentPrompt{top:253px;right:16px;width:280px;border-radius:16px 4px 16px 16px;background:white;padding:10px 16px;font-size:16px;line-height:22px;max-height:86px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
 .progress{left:16px;top:366px;display:grid;gap:24px;font:400 15px/21px Rubik,Arial;letter-spacing:0}
@@ -207,3 +207,8 @@ header{z-index:2;pointer-events:none}
 @keyframes buttonLight{from{transform:translateX(-115%)}to{transform:translateX(115%)}}
 @media(prefers-reduced-motion:reduce){.triplet figure,.shotTitle,.shotDesc,.shotActions{animation-delay:0s}.chosen .insert:before{animation:none;opacity:1}.emptyCard[data-phase=loading] .generate:after{animation:none}}
 .suggestion{position:relative}
+
+/* Anchor both hints to the circles so scrolling cannot offset the flash. */
+.pickShot .targetFlash{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:32px;height:32px;border:2px solid #3292ff;border-radius:9px;background:rgb(50 146 255 / 17%);pointer-events:none;animation:guideFlash 1.25s ease-in-out 3.65s both}
+.pickShot[aria-pressed=true] .targetFlash,.pickShot:disabled .targetFlash{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.pickShot .targetFlash{animation-delay:.65s}}

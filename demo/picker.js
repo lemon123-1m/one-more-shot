@@ -364,7 +364,7 @@ function guideTargets(){
     if(suggestion.hidden)return []
     if(card.dataset.phase==='done')return followups.hidden?[]:[card.querySelector('.chosen .insert button')]
     if(card.dataset.phase==='loading')return []
-    return [...circles.filter(b=>b.getAttribute('aria-pressed')==='false'),...generate.disabled?[]:[generate]]
+    return generate.disabled?[]:[generate]
   }
   return reviewing()?[shotChosen?sendStory:document.querySelector('#oneShot')]:[next]
 }
@@ -388,12 +388,12 @@ function positionGuides(){
       }
       if(!ready)continue
       box=document.createElement('i')
-      const delay=el===trigger?540:el===next||el.id==='oneShot'||el.closest('.insert')?500:el.classList.contains('pickShot')?950:160
+      const delay=el===trigger?540:el===next||el.id==='oneShot'||el.closest('.insert')?500:160
       box.style.setProperty('--delay',delay+'ms')
       guides.append(box)
       markers.set(el,box)
     }
-    const size=el.classList.contains('pickShot')?28:el.closest('.insert')?109:0
+    const size=el.closest('.insert')?109:0
     const width=size||r.width/scale+6,height=size||r.height/scale+6
     Object.assign(box.style,{width:width+'px',height:height+'px',left:(cx-width/2)+'px',top:(cy-height/2)+'px'})
   }

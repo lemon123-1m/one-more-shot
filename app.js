@@ -15,7 +15,20 @@ const showPage = (nextIndex) => {
     const slide = slides[index];
     if (!slide) return;
     const img = slide.querySelector('img[data-src]');
-    if (img) img.src = img.dataset.src;
+    if (!img) return;
+    img.fetchPriority = index === bounded ? 'high' : 'low';
+    if (!img.hasAttribute('srcset')) {
+      const small = img.dataset.src;
+      const full = small.replace('images/', 'hd/');
+      img.sizes = '(min-aspect-ratio: 16/9) 177.78vh, 100vw';
+      img.onerror = () => {
+        img.onerror = null;
+        img.removeAttribute('srcset');
+        img.src = small;
+      };
+      img.srcset = window.matchMedia('(min-width: 1100px)').matches ? full + ' 5760w' : small + ' 1920w, ' + full + ' 5760w';
+      img.src = small;
+    }
   };
   loadSlide(bounded);
   loadSlide(bounded + 1);
