@@ -205,3 +205,13 @@ body {
   .page-nav button,
   .page-turn { transition: none; }
 }
+.phoneStage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.7778svh);aspect-ratio:16/9;pointer-events:none;container-type:inline-size}
+.phone{position:absolute;left:73%;top:50%;transform:translate(-50%,-50%);width:23.4%;aspect-ratio:393/852;box-sizing:content-box;border:.48cqw solid #17191c;border-radius:3.2cqw;overflow:hidden;box-shadow:0 0 0 .11cqw #9da5ae,0 1.25cqw 3.7cqw #273a542b;pointer-events:auto;background:white}
+.phone iframe{display:block;width:100%;height:100%;border:0}
+body:has(#p12.is-active) .hover-zone--next{pointer-events:none}
+@media(max-aspect-ratio:1/1){
+ #p12>img{align-self:start;height:auto}
+ .phoneStage{top:calc(28vw + 50svh - 26px);width:100vw}
+ .phone{left:50%;width:min(88vw,calc((100svh - 56vw - 74px)*.461));border:4px solid #17191c;border-radius:28px}
+ body:has(#p12.is-active) .hover-zone--prev{width:10vw}
+}

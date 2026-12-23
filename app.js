@@ -31,6 +31,11 @@ const showPage = (nextIndex) => {
   });
 
   current = bounded;
+  if (current === 11) {
+    const demo = slides[current].querySelector('iframe');
+    if (!demo.hasAttribute('src')) demo.src = demo.dataset.src;
+    else demo.contentWindow.postMessage('show-demo', '*');
+  }
   prototypeHotspot.classList.toggle('is-visible', current === 0);
   prevButton.disabled = current === 0;
   nextButton.disabled = current === slides.length - 1;
