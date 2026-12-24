@@ -16,6 +16,8 @@ const showPage = (nextIndex) => {
     if (!slide) return;
     const img = slide.querySelector('img[data-src]');
     if (img) img.src = img.dataset.src;
+    const frame = slide.querySelector('iframe[data-src]');
+    if (frame) frame.src = frame.dataset.src;
   };
   loadSlide(bounded);
   loadSlide(bounded + 1);
@@ -31,6 +33,7 @@ const showPage = (nextIndex) => {
   });
 
   current = bounded;
+  document.body.classList.toggle('is-interactive-page', current === 7);
   prototypeHotspot.classList.toggle('is-visible', current === 0);
   prevButton.disabled = current === 0;
   nextButton.disabled = current === slides.length - 1;

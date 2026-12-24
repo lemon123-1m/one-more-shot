@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2147206522">
+<circle id="Ellipse 70721" cx="16" cy="16" r="16" fill="#0B0B15"/>
+<g id="Group 2147206521">
+<mask id="stroke0_0_74" maskUnits="userSpaceOnUse" x="12.5" y="9.5" width="7" height="10" fill="black">
+<rect fill="white" x="12.5" y="9.5" width="7" height="10"/>
+<path d="M14.5 13.25C14.5 12.2835 15.2835 11.5 16.25 11.5C17.2165 11.5 18 12.2835 18 13.25V16.25C18 17.2165 17.2165 18 16.25 18C15.2835 18 14.5 17.2165 14.5 16.25V13.25Z"/>
+</mask>
+<path id="Rectangle 1312321102" d="M16.25 18C15.2835 18 14.5 17.2165 14.5 16.25V13.25C14.5 12.2835 15.2835 11.5 16.25 11.5C17.2165 11.5 18 12.2835 18 13.25V16.25C18 17.2165 17.2165 18 16.25 18Z" stroke-width="2.6" stroke="white" mask="url(#stroke0_0_74)"/>
+<path id="Rectangle 1312321103" d="M21.5 16V16.25C21.5 19.1495 19.1495 21.5 16.25 21.5C13.3505 21.5 11 19.1495 11 16.25V16" stroke-width="1.3" stroke-linecap="round" stroke="white"/>
+</g>
+<path id="Line 215 (Stroke)" d="M17 24.25C17 24.6642 16.6642 25 16.25 25C15.8358 25 15.5 24.6642 15.5 24.25L15.5 21.75C15.5 21.3358 15.8358 21 16.25 21C16.6642 21 17 21.3358 17 21.75L17 24.25Z" fill="white"/>
+</g>
+</svg>

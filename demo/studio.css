@@ -1,0 +1,71 @@
+.shot+.shot .triplet figure:first-child{background-size:1372px 712px;background-position:-54px -484px}
+.followups{margin-top:12px;color:#757980;font:14px/32px "PingFang SC",sans-serif;animation:optionsIn .45s both}
+.followups div:after{content:"";display:inline-block;width:16px;height:16px;vertical-align:middle;background:url(assets/arrow.png) center/contain no-repeat;margin-left:8px;opacity:.5}
+.insert button{position:absolute;inset:0;z-index:1;width:100%;cursor:pointer}
+#studio{position:absolute;inset:0;z-index:5;background:#0d0d12;color:white}
+#studio.editing{background:#1c1c1c}
+#studio [hidden]{display:none}
+#studio :is(header,.export,section,section>*,.portrait>*,.film>*,.splice img){position:absolute}
+#studio section{inset:0}
+#studio button{cursor:pointer}
+.export{left:318px;top:64px;width:59px;height:30px;background:#00d2e0;color:black;text-align:center;line-height:30px;border-radius:8px;font-weight:500}
+.previewBack,.closeEdit{left:16px;top:62px;width:34px;height:34px}
+.previewBack:before{content:'';width:12px;height:12px;border:solid white;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.handView,.splice{background:url(editor/03541c699299ba04.png) -93.75% 50%;background-size:284.37% 101.11%;background-position:50.85% 50%}
+#previewShot .handView{left:48px;top:279px;width:296px;height:177px}
+.scrub{top:647px;width:100%;height:2px;background:linear-gradient(90deg,white 192px,#fff3 192px)}
+.miniClip,.commentIcon{background-image:url(assets/preview-controls.png);background-size:390px 799px}
+.miniClip{left:182px;top:674px;width:29px;height:38px;background-position:-179px -636px}
+.commentIcon,.adjust{top:727px;width:50px;height:50px;border-radius:50%;background-color:#17171c}
+.commentIcon{left:130px;background-position:-127px -689px}
+.adjust{left:213px;background-color:#17171c}
+.adjust:before{content:'';width:27px;height:27px;background:url(assets/preview-controls.png) -221px -701px / 390px 799px}
+.portrait{top:108px;left:88px;width:217px;height:384px;background:black}
+.portrait .handView{top:128px;width:217px;height:130px;background-image:url(editor/03541c699299ba04.png),url(editor/35f9859f30878e8a.png);background-size:284.37% 101.11%,cover}
+.watermark{width:55px;height:19px;background:url(editor/bc43f560903650c7.png) -33.67px -74.04px/506.85% 3164.57%}
+.ruler{top:493px;width:393px;height:71px;background:url(editor/f1c4f99999fd1d28.png) 0 -494.22px/100% 1203.43%}
+.playBg{left:190px;top:504px;width:14px;height:16px;background:#141414}
+.bottomTools{top:756px;width:393px;height:96px;background:url(editor/40919abaa23acc81.png) -.12px -759px/100.07% 890.62%}
+.track{top:620px;width:100%;height:29px;background:#262626}
+.track.second{top:657px}
+.film{width:100%;height:48px;top:564px;overflow:hidden;background:black}
+.film i{width:50px;height:30px;top:9px}
+.cut7{background:url(editor/71e0eb2609483ffe.png) -12px 0/180% 100%}
+.cut5{background:url(editor/28e899e3c2c7c864.png) -19px 0/180% 100%}
+.cut6{background:url(editor/4ac444752a9227a7.png) -4.67px -30.08px/180.51% 401.11%}
+.splice{left:204px;top:9px;width:32px;height:30px;outline:1px dashed #00b8ff;outline-offset:-1px}
+.clipSelect{left:183px;top:5px;width:74px;height:38px;z-index:2}
+.film.selected .clipSelect{top:8px;height:32px;border:solid white;border-width:1px 21px;border-radius:3px}
+.film.selected .clipSelect:before,.film.selected .clipSelect:after{content:"";position:absolute;width:2px;height:10px;background:#ccc;top:10px}
+.film.selected .clipSelect:before{left:-12px}
+.film.selected .clipSelect:after{right:-12px}
+.film.selected>img:nth-last-of-type(-n+2){display:none}
+.film.selected .splice{outline:none;border:1px dashed #00b8ff}
+.assistantOpen{top:703px;left:10px;width:46px;height:46px;border-radius:50%;z-index:1}
+#refine{position:absolute;inset:0;z-index:6;overflow:hidden;--rise:cubic-bezier(.2,.75,.2,1)}
+.dimming{position:absolute;inset:0;background:linear-gradient(#0007,#0009 56%,#000e);animation:shadeRise .5s var(--rise) both}
+.refineSheet{position:absolute;inset:347px 0 0;animation:slidePanel .5s var(--rise) both}
+.refineBox{position:absolute;left:13px;width:369px;height:156px;background:#262626;border-radius:16px;box-shadow:inset 0 0 0 1px #ffffff10}
+.refineBox input{position:absolute;top:64px;left:12px;width:345px;height:24px;outline:0;caret-color:#00d2e0;font:16px/22px "PingFang SC",sans-serif;letter-spacing:-.2px}
+.refineBox input::placeholder{color:#787a85;opacity:1}
+.refineThumb,.refineTools span,.keyboard{background-image:url(assets/keyboard.png);background-size:396px 856px;background-repeat:no-repeat}
+.refineThumb{position:absolute;top:8px;left:12px;width:44px;height:45px;background-position:-29px -362px}
+.refineThumb button{position:absolute;right:0;top:0;width:17px;height:17px}
+.refineTools{position:absolute;top:112px;left:12px;width:345px;display:flex;justify-content:space-between}
+.refineTools span{width:71px;height:32px;background-position:-29px -466px;border-radius:18px}
+.refineTools span+span{background-position:-304px -466px}
+.keyboard{position:absolute;top:169px;width:393px;height:336px;background-position:-4px bottom;background-size:397px 865px;background-color:#ccd1d8}
+.keyboard button{position:absolute;color:transparent;height:43px;border-radius:5px}
+.keyboard button:active{background:#0002}
+.hints{position:absolute;left:13px;top:185px;display:grid;gap:12px}
+.hints button{height:42px;width:186px;background:#262626;border:1px solid #ffffff10;border-radius:22px;animation:hintIn .78s cubic-bezier(.28,.04,.18,1) .98s both}
+.hints button:nth-child(2){width:187px;animation-delay:.76s}
+.hints button:nth-child(3){width:170px;animation-delay:.54s}
+@keyframes shadeRise{from{opacity:0;transform:translateY(30%)}to{opacity:1;transform:none}}
+@keyframes slidePanel{from{transform:translateY(101%)}to{transform:none}}
+@keyframes hintIn{from{opacity:0;visibility:hidden;transform:translateY(6px)}to{opacity:1;visibility:visible;transform:none}}
+@media(prefers-reduced-motion:reduce){#refine *{animation:none}}
+.shot+.shot .insert:after{background:url(assets/hillside.png) -130px -386px / 370px 578px no-repeat;transform:rotate(-2.8deg) scale(1.09)}
+#guides{position:absolute;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+#guides i{position:absolute;display:block;border:2px solid #3292ff;border-radius:9px;background:rgb(50 146 255 / 17%);pointer-events:none;animation:guideFlash 1.25s ease-in-out var(--delay,160ms) both}
+@keyframes guideFlash{0%,100%{opacity:0}25%,52%{opacity:1}}
