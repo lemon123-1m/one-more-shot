@@ -5,7 +5,7 @@ const nextButton = document.querySelector('.page-turn--next');
 const prototypeHotspot = document.getElementById('prototype-hotspot');
 const hashIndex = slides.findIndex((slide) => `#${slide.id}` === location.hash);
 let current = hashIndex >= 0 ? hashIndex : 0;
-
+let locked = false;
 
 const showPage = (nextIndex) => {
   const bounded = Math.min(slides.length - 1, Math.max(0, nextIndex));
@@ -15,20 +15,7 @@ const showPage = (nextIndex) => {
     const slide = slides[index];
     if (!slide) return;
     const img = slide.querySelector('img[data-src]');
-    if (!img) return;
-    img.fetchPriority = index === bounded ? 'high' : 'low';
-    if (!img.hasAttribute('srcset')) {
-      const small = img.dataset.src;
-      const full = small.replace('images/', 'hd/');
-      img.sizes = '(min-aspect-ratio: 16/9) 177.78vh, 100vw';
-      img.onerror = () => {
-        img.onerror = null;
-        img.removeAttribute('srcset');
-        img.src = small;
-      };
-      img.srcset = window.matchMedia('(min-width: 1100px)').matches ? full + ' 5760w' : small + ' 1920w, ' + full + ' 5760w';
-      img.src = small;
-    }
+    if (img) img.src = img.dataset.src;
   };
   loadSlide(bounded);
   loadSlide(bounded + 1);
@@ -44,11 +31,6 @@ const showPage = (nextIndex) => {
   });
 
   current = bounded;
-  if (current === 11) {
-    const demo = slides[current].querySelector('iframe');
-    if (!demo.hasAttribute('src')) demo.src = demo.dataset.src;
-    else demo.contentWindow.postMessage('show-demo', '*');
-  }
   prototypeHotspot.classList.toggle('is-visible', current === 0);
   prevButton.disabled = current === 0;
   nextButton.disabled = current === slides.length - 1;
@@ -56,17 +38,23 @@ const showPage = (nextIndex) => {
   document.title = `ONE MORE SHOT - 第 ${current + 1} 页`;
 };
 
-const turn = (direction) => showPage(current + direction);
+const turn = (direction) => {
+  if (locked) return;
+  showPage(current + direction);
+  locked = true;
+  window.setTimeout(() => { locked = false; }, 520);
+};
 
 prevButton.addEventListener('click', () => turn(-1));
 nextButton.addEventListener('click', () => turn(1));
-document.querySelector('.prototype-link')?.addEventListener('click', () => showPage(slides.length - 1));
+document.querySelector('.prototype-link')?.addEventListener('click', () => {
+  showPage(slides.findIndex((slide) => slide.id === 'p8'));
+});
 pageButtons.forEach((button) => {
   button.addEventListener('click', () => showPage(Number(button.dataset.page)));
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === ' ' && event.target.closest('button')) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) {
     event.preventDefault();
     turn(1);
